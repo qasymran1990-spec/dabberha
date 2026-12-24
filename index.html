@@ -8,32 +8,35 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f7f4;color:#222}
-header{background:#145c43;color:white;padding:20px}
-nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-size:28px;font-weight:bold}
-nav button{background:#fff;color:#145c43;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#145c43,#23865e);color:white;text-align:center;padding:45px 15px}
-.hero h1{font-size:35px;margin:0 0 12px}
-.hero p{font-size:17px}
-.search{max-width:600px;margin:25px auto 0;display:flex;gap:8px}
-.search input{flex:1;min-width:0;padding:15px;border-radius:10px;border:0;font-size:16px}
-.search button{padding:15px;border:0;border-radius:10px;background:#ffbd48;font-weight:bold}
-.container{max-width:1100px;margin:30px auto;padding:0 15px}
+header{background:#145c43;color:white;padding:18px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold}
+button{cursor:pointer}
+nav button{background:white;color:#145c43;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#145c43,#23865e);color:white;text-align:center;padding:40px 15px}
+.hero h1{font-size:32px}
+.search{max-width:600px;margin:20px auto;display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:14px;border-radius:10px;border:0}
+.search button{padding:12px;border:0;border-radius:10px;background:#ffbd48}
+.container{max-width:1100px;margin:25px auto;padding:0 15px}
 .categories{display:flex;gap:10px;overflow-x:auto;margin-bottom:25px}
-.categories button{white-space:nowrap;border:1px solid #ddd;background:white;padding:12px 18px;border-radius:20px}
+.categories button{white-space:nowrap;border:1px solid #ddd;background:white;padding:12px 17px;border-radius:20px}
 .categories button.active{background:#145c43;color:white}
-.heading{display:flex;justify-content:space-between;align-items:center}
-.heading h2{font-size:24px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #00000010}
-.card img{width:100%;height:180px;object-fit:cover;background:#eee}
-.info{padding:15px}
-.info h3{margin:0 0 10px}
-.price{color:#145c43;font-size:21px;font-weight:bold}
-.location{color:#777;font-size:14px;margin:10px 0}
-.contact{width:100%;padding:12px;border:0;border-radius:8px;background:#145c43;color:white;font-size:16px}
-footer{text-align:center;padding:30px;background:#145c43;color:white;margin-top:40px}
-@media(max-width:650px){.products{grid-template-columns:repeat(2,1fr)}.card img{height:130px}.hero h1{font-size:28px}}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0001}
+.card img{width:100%;height:175px;object-fit:cover;background:#eee}
+.info{padding:14px}
+.info h3{margin-top:0}
+.price{color:#145c43;font-size:20px;font-weight:bold}
+.location{color:#777;margin:10px 0}
+.contact{width:100%;padding:12px;border:0;border-radius:8px;background:#145c43;color:white}
+.form-box{display:none;background:white;padding:20px;border-radius:14px;margin-bottom:25px;box-shadow:0 3px 12px #0001}
+.form-box input,.form-box select,.form-box textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.form-box label{font-weight:bold}
+.publish{background:#145c43;color:white;border:0;padding:13px 22px;border-radius:9px}
+.cancel{background:#ddd;border:0;padding:13px 22px;border-radius:9px}
+footer{text-align:center;padding:28px;background:#145c43;color:white;margin-top:40px}
+@media(max-width:650px){.products{grid-template-columns:repeat(2,1fr)}.card img{height:130px}}
 @media(max-width:380px){.products{grid-template-columns:1fr}}
 </style>
 </head>
@@ -56,6 +59,43 @@ footer{text-align:center;padding:30px;background:#145c43;color:white;margin-top:
 </section>
 
 <div class="container">
+
+<div class="form-box" id="formBox">
+<h2>📝 أضف إعلانك</h2>
+
+<form id="adForm">
+<label>عنوان الإعلان</label>
+<input id="name" required maxlength="60" placeholder="مثلاً: هاتف سامسونج">
+
+<label>السعر بالشيكل</label>
+<input id="price" type="number" min="1" max="10000000" required placeholder="مثلاً: 350">
+
+<label>التصنيف</label>
+<select id="cat" required>
+<option value="">اختر التصنيف</option>
+<option>هواتف</option>
+<option>كمبيوترات</option>
+<option>أثاث</option>
+<option>ملابس</option>
+</select>
+
+<label>المنطقة</label>
+<input id="loc" required maxlength="50" placeholder="مثلاً: نابلس">
+
+<label>رقم واتساب مع مفتاح الدولة</label>
+<input id="phone" type="tel" required placeholder="مثلاً: 97059XXXXXXX">
+
+<label>وصف الإعلان</label>
+<textarea id="desc" required maxlength="500" placeholder="اكتب تفاصيل المنتج"></textarea>
+
+<label>صورة المنتج (اختياري)</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+
+<button class="publish" type="submit">نشر الإعلان</button>
+<button class="cancel" type="button" onclick="closeForm()">إلغاء</button>
+</form>
+</div>
+
 <div class="categories">
 <button class="active" onclick="filter('الكل',this)">الكل</button>
 <button onclick="filter('هواتف',this)">📱 هواتف</button>
@@ -64,11 +104,7 @@ footer{text-align:center;padding:30px;background:#145c43;color:white;margin-top:
 <button onclick="filter('ملابس',this)">👕 ملابس</button>
 </div>
 
-<div class="heading">
 <h2>أحدث الإعلانات</h2>
-<span>دبّرها بسهولة ✨</span>
-</div>
-
 <div class="products" id="products"></div>
 </div>
 
@@ -79,27 +115,52 @@ footer{text-align:center;padding:30px;background:#145c43;color:white;margin-top:
 </footer>
 
 <script>
-const items=[
-{name:"هاتف سامسونج",price:"350 شيكل",cat:"هواتف",loc:"رام الله",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
-{name:"لابتوب مستعمل",price:"700 شيكل",cat:"كمبيوترات",loc:"نابلس",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
-{name:"كنباية للبيت",price:"450 شيكل",cat:"أثاث",loc:"الخليل",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500"},
-{name:"هاتف آيفون",price:"900 شيكل",cat:"هواتف",loc:"جنين",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
-{name:"كرسي مكتب",price:"120 شيكل",cat:"أثاث",loc:"طولكرم",img:"https://images.unsplash.com/photo-1505843490701-5be5d6d1b5c7?w=500"},
-{name:"ملابس جديدة",price:"80 شيكل",cat:"ملابس",loc:"القدس",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"}
+const defaults=[
+{name:"هاتف سامسونج",price:350,cat:"هواتف",loc:"رام الله",desc:"هاتف للبيع",phone:"",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+{name:"لابتوب مستعمل",price:700,cat:"كمبيوترات",loc:"نابلس",desc:"لابتوب للبيع",phone:"",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+{name:"كنباية للبيت",price:450,cat:"أثاث",loc:"الخليل",desc:"كنباية للبيع",phone:"",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500"}
 ];
+
+let items=[];
+try{
+items=JSON.parse(localStorage.getItem("dabberha_ads"))||[];
+if(!Array.isArray(items))items=[];
+}catch(e){items=[]}
+
 let category="الكل";
+
+function addProduct(){
+document.getElementById("formBox").style.display="block";
+document.getElementById("formBox").scrollIntoView({behavior:"smooth"});
+}
+function closeForm(){
+document.getElementById("formBox").style.display="none";
+}
 function render(){
 let q=document.getElementById("search").value.toLowerCase();
-let list=items.filter(x=>(category==="الكل"||x.cat===category)&&x.name.toLowerCase().includes(q));
+let list=[...items,...defaults].filter(x=>
+(category==="الكل"||x.cat===category)&&
+(x.name+" "+(x.desc||"")+" "+x.loc).toLowerCase().includes(q)
+);
 document.getElementById("products").innerHTML=list.map(x=>`
 <div class="card">
-<img src="${x.img}" alt="${x.name}">
+<img src="${x.img||"https://placehold.co/500x300?text=Dabberha"}" alt="صورة المنتج">
 <div class="info">
-<h3>${x.name}</h3>
-<div class="price">${x.price}</div>
-<div class="location">📍 ${x.loc}</div>
-<button class="contact" onclick="alert('هذه نسخة تجريبية. التواصل مع البائع سيضاف لاحقًا.')">تواصل مع البائع</button>
-</div></div>`).join("");
+<h3>${escapeHTML(x.name)}</h3>
+<div class="price">${Number(x.price)} شيكل</div>
+<div class="location">📍 ${escapeHTML(x.loc)}</div>
+<p>${escapeHTML(x.desc||"")}</p>
+<button class="contact" onclick="contactSeller('${escapeHTML(x.phone||"")}')">تواصل مع البائع</button>
+</div></div>`).join("")||"<p>لا توجد إعلانات حالياً.</p>";
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function contactSeller(phone){
+if(!phone){alert("هذا إعلان تجريبي.");return;}
+let p=phone.replace(/\D/g,"");
+if(p.length<10){alert("رقم التواصل غير صالح.");return;}
+window.open("https://wa.me/"+p,"_blank");
 }
 function filter(cat,btn){
 category=cat;
@@ -107,11 +168,66 @@ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("a
 btn.classList.add("active");
 render();
 }
-function addProduct(){
-alert("قريبًا سنضيف نموذج نشر إعلان حقيقي!");
-}
 document.getElementById("search").addEventListener("input",render);
+
+document.getElementById("adForm").addEventListener("submit",async function(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const price=Number(document.getElementById("price").value);
+const cat=document.getElementById("cat").value;
+const loc=document.getElementById("loc").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const desc=document.getElementById("desc").value.trim();
+const file=document.getElementById("photo").files[0];
+
+if(!name||!price||price<1||!cat||!loc||!phone||!desc){
+alert("تأكد من تعبئة جميع الخانات المطلوبة.");
+return;
+}
+if(!/^[+\d\s()-]{10,20}$/.test(phone)){
+alert("تأكد من كتابة رقم واتساب صحيح.");
+return;
+}
+if(file&&file.size>1024*1024){
+alert("حجم الصورة كبير. اختر صورة أقل من 1 ميجابايت.");
+return;
+}
+
+let img="";
+if(file){
+img=await new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=reject;
+reader.readAsDataURL(file);
+}).catch(()=>null);
+if(!img){alert("تعذر قراءة الصورة.");return;}
+}
+
+const ad={name,price,cat,loc,phone,desc,img};
+
+try{
+const updated=[ad,...items];
+localStorage.setItem("dabberha_ads",JSON.stringify(updated));
+items=updated;
+}catch(error){
+alert("مساحة الحفظ غير كافية. جرّب صورة أصغر.");
+return;
+}
+
+this.reset();
+closeForm();
+category="الكل";
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+document.querySelector(".categories button").classList.add("active");
+document.getElementById("search").value="";
+render();
+alert("🎉 تم نشر إعلانك على هذا الجهاز!");
+});
+
 render();
 </script>
 </body>
 </html>
+
