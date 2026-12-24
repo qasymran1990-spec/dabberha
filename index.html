@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دبّرها | سوقك الإلكتروني</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f4;color:#222}
+header{background:#145c43;color:white;padding:20px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:28px;font-weight:bold}
+nav button{background:#fff;color:#145c43;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#145c43,#23865e);color:white;text-align:center;padding:45px 15px}
+.hero h1{font-size:35px;margin:0 0 12px}
+.hero p{font-size:17px}
+.search{max-width:600px;margin:25px auto 0;display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:15px;border-radius:10px;border:0;font-size:16px}
+.search button{padding:15px;border:0;border-radius:10px;background:#ffbd48;font-weight:bold}
+.container{max-width:1100px;margin:30px auto;padding:0 15px}
+.categories{display:flex;gap:10px;overflow-x:auto;margin-bottom:25px}
+.categories button{white-space:nowrap;border:1px solid #ddd;background:white;padding:12px 18px;border-radius:20px}
+.categories button.active{background:#145c43;color:white}
+.heading{display:flex;justify-content:space-between;align-items:center}
+.heading h2{font-size:24px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #00000010}
+.card img{width:100%;height:180px;object-fit:cover;background:#eee}
+.info{padding:15px}
+.info h3{margin:0 0 10px}
+.price{color:#145c43;font-size:21px;font-weight:bold}
+.location{color:#777;font-size:14px;margin:10px 0}
+.contact{width:100%;padding:12px;border:0;border-radius:8px;background:#145c43;color:white;font-size:16px}
+footer{text-align:center;padding:30px;background:#145c43;color:white;margin-top:40px}
+@media(max-width:650px){.products{grid-template-columns:repeat(2,1fr)}.card img{height:130px}.hero h1{font-size:28px}}
+@media(max-width:380px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">🛍️ دبّرها</div>
+<button onclick="addProduct()">＋ أضف إعلان</button>
+</nav>
+</header>
+
+<section class="hero">
+<h1>سوقك، بين إيديك!</h1>
+<p>بيع واشتري كل اللي بدك إياه بكل سهولة</p>
+<div class="search">
+<input id="search" placeholder="شو بتدور عليه؟">
+<button onclick="render()">بحث</button>
+</div>
+</section>
+
+<div class="container">
+<div class="categories">
+<button class="active" onclick="filter('الكل',this)">الكل</button>
+<button onclick="filter('هواتف',this)">📱 هواتف</button>
+<button onclick="filter('كمبيوترات',this)">💻 كمبيوترات</button>
+<button onclick="filter('أثاث',this)">🛋️ أثاث</button>
+<button onclick="filter('ملابس',this)">👕 ملابس</button>
+</div>
+
+<div class="heading">
+<h2>أحدث الإعلانات</h2>
+<span>دبّرها بسهولة ✨</span>
+</div>
+
+<div class="products" id="products"></div>
+</div>
+
+<footer>
+<strong>دبّرها DABBERHA</strong>
+<p>سوقك الإلكتروني العربي</p>
+© 2026 دبّرها
+</footer>
+
+<script>
+const items=[
+{name:"هاتف سامسونج",price:"350 شيكل",cat:"هواتف",loc:"رام الله",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+{name:"لابتوب مستعمل",price:"700 شيكل",cat:"كمبيوترات",loc:"نابلس",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+{name:"كنباية للبيت",price:"450 شيكل",cat:"أثاث",loc:"الخليل",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500"},
+{name:"هاتف آيفون",price:"900 شيكل",cat:"هواتف",loc:"جنين",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
+{name:"كرسي مكتب",price:"120 شيكل",cat:"أثاث",loc:"طولكرم",img:"https://images.unsplash.com/photo-1505843490701-5be5d6d1b5c7?w=500"},
+{name:"ملابس جديدة",price:"80 شيكل",cat:"ملابس",loc:"القدس",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"}
+];
+let category="الكل";
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=items.filter(x=>(category==="الكل"||x.cat===category)&&x.name.toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.map(x=>`
+<div class="card">
+<img src="${x.img}" alt="${x.name}">
+<div class="info">
+<h3>${x.name}</h3>
+<div class="price">${x.price}</div>
+<div class="location">📍 ${x.loc}</div>
+<button class="contact" onclick="alert('هذه نسخة تجريبية. التواصل مع البائع سيضاف لاحقًا.')">تواصل مع البائع</button>
+</div></div>`).join("");
+}
+function filter(cat,btn){
+category=cat;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
+}
+function addProduct(){
+alert("قريبًا سنضيف نموذج نشر إعلان حقيقي!");
+}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
