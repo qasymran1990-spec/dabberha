@@ -1,4 +1,6 @@
 
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -35,6 +37,7 @@ nav button{background:white;color:#145c43;border:0;padding:12px 18px;border-radi
 .form-box label{font-weight:bold}
 .publish{background:#145c43;color:white;border:0;padding:13px 22px;border-radius:9px}
 .cancel{background:#ddd;border:0;padding:13px 22px;border-radius:9px}
+.hint{font-size:13px;color:#666;margin-top:-7px}
 footer{text-align:center;padding:28px;background:#145c43;color:white;margin-top:40px}
 @media(max-width:650px){.products{grid-template-columns:repeat(2,1fr)}.card img{height:130px}}
 @media(max-width:380px){.products{grid-template-columns:1fr}}
@@ -82,8 +85,18 @@ footer{text-align:center;padding:28px;background:#145c43;color:white;margin-top:
 <label>المنطقة</label>
 <input id="loc" required maxlength="50" placeholder="مثلاً: نابلس">
 
-<label>رقم واتساب مع مفتاح الدولة</label>
-<input id="phone" type="tel" required placeholder="مثلاً: 97059XXXXXXX">
+<label>رقم واتساب</label>
+<div style="display:flex;gap:7px">
+<select id="countryCode" style="width:115px">
+<option value="970" selected>🇵🇸 +970</option>
+<option value="962">🇯🇴 +962</option>
+<option value="966">🇸🇦 +966</option>
+<option value="20">🇪🇬 +20</option>
+<option value="971">🇦🇪 +971</option>
+</select>
+<input id="phone" type="tel" required placeholder="59XXXXXXX" style="flex:1;min-width:0">
+</div>
+<p class="hint">اختر رمز الدولة واكتب الرقم بدون رمز الدولة.</p>
 
 <label>وصف الإعلان</label>
 <textarea id="desc" required maxlength="500" placeholder="اكتب تفاصيل المنتج"></textarea>
@@ -133,18 +146,25 @@ function addProduct(){
 document.getElementById("formBox").style.display="block";
 document.getElementById("formBox").scrollIntoView({behavior:"smooth"});
 }
+
 function closeForm(){
 document.getElementById("formBox").style.display="none";
 }
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
 function render(){
 let q=document.getElementById("search").value.toLowerCase();
 let list=[...items,...defaults].filter(x=>
 (category==="الكل"||x.cat===category)&&
 (x.name+" "+(x.desc||"")+" "+x.loc).toLowerCase().includes(q)
 );
+
 document.getElementById("products").innerHTML=list.map(x=>`
 <div class="card">
-<img src="${x.img||"https://placehold.co/500x300?text=Dabberha"}" alt="صورة المنتج">
+<img src="${escapeHTML(x.img||"https://placehold.co/500x300?text=Dabberha")}" alt="صورة المنتج">
 <div class="info">
 <h3>${escapeHTML(x.name)}</h3>
 <div class="price">${Number(x.price)} شيكل</div>
@@ -153,21 +173,19 @@ document.getElementById("products").innerHTML=list.map(x=>`
 <button class="contact" onclick="contactSeller('${escapeHTML(x.phone||"")}')">تواصل مع البائع</button>
 </div></div>`).join("")||"<p>لا توجد إعلانات حالياً.</p>";
 }
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+
 function contactSeller(phone){
 if(!phone){alert("هذا إعلان تجريبي.");return;}
-let p=phone.replace(/\D/g,"");
-if(p.length<10){alert("رقم التواصل غير صالح.");return;}
-window.open("https://wa.me/"+p,"_blank");
+window.open("https://wa.me/"+phone.replace(/\D/g,""),"_blank");
 }
+
 function filter(cat,btn){
 category=cat;
 document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
 btn.classList.add("active");
 render();
 }
+
 document.getElementById("search").addEventListener("input",render);
 
 document.getElementById("adForm").addEventListener("submit",async function(e){
@@ -177,18 +195,26 @@ const name=document.getElementById("name").value.trim();
 const price=Number(document.getElementById("price").value);
 const cat=document.getElementById("cat").value;
 const loc=document.getElementById("loc").value.trim();
-const phone=document.getElementById("phone").value.trim();
+const rawPhone=document.getElementById("phone").value.trim();
+const code=document.getElementById("countryCode").value;
 const desc=document.getElementById("desc").value.trim();
 const file=document.getElementById("photo").files[0];
 
-if(!name||!price||price<1||!cat||!loc||!phone||!desc){
+if(!name||!price||price<1||!cat||!loc||!rawPhone||!desc){
 alert("تأكد من تعبئة جميع الخانات المطلوبة.");
 return;
 }
-if(!/^[+\d\s()-]{10,20}$/.test(phone)){
-alert("تأكد من كتابة رقم واتساب صحيح.");
+
+let localPhone=rawPhone.replace(/\D/g,"");
+if(localPhone.startsWith("0"))localPhone=localPhone.slice(1);
+
+if(!/^\d{7,12}$/.test(localPhone)){
+alert("تأكد من كتابة رقم الهاتف بشكل صحيح.");
 return;
 }
+
+const fullPhone=code+localPhone;
+
 if(file&&file.size>1024*1024){
 alert("حجم الصورة كبير. اختر صورة أقل من 1 ميجابايت.");
 return;
@@ -205,7 +231,7 @@ reader.readAsDataURL(file);
 if(!img){alert("تعذر قراءة الصورة.");return;}
 }
 
-const ad={name,price,cat,loc,phone,desc,img};
+const ad={name,price,cat,loc,phone:fullPhone,desc,img};
 
 try{
 const updated=[ad,...items];
@@ -217,17 +243,19 @@ return;
 }
 
 this.reset();
+document.getElementById("countryCode").value="970";
 closeForm();
+
 category="الكل";
 document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
 document.querySelector(".categories button").classList.add("active");
 document.getElementById("search").value="";
+
 render();
-alert("🎉 تم نشر إعلانك على هذا الجهاز!");
+alert("🎉 تم نشر إعلانك بنجاح على هذا الجهاز!");
 });
 
 render();
 </script>
 </body>
 </html>
-
