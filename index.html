@@ -1,92 +1,42 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دبّرها | سوقك الإلكتروني</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#f4f6f8;color:#222;
-}
-header{
- background:#087b55;color:white;
- padding:22px 15px;text-align:center;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#222}
+header{background:#087b55;color:white;text-align:center;padding:22px 12px}
 header h1{margin:0;font-size:32px}
 header p{margin:8px 0 0}
 .container{max-width:1000px;margin:auto;padding:15px}
-.top{
- display:flex;gap:10px;flex-wrap:wrap;
- margin:20px 0;
-}
-input,select,textarea,button{
- font-family:inherit;font-size:16px;
- padding:12px;border:1px solid #ddd;
- border-radius:8px;width:100%;
-}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select,textarea,button{width:100%;padding:12px;font:16px Arial;border:1px solid #ddd;border-radius:8px}
+button{background:#087b55;color:white;border:0;cursor:pointer;font-weight:bold}
 .search{flex:1;min-width:200px}
-button{
- background:#087b55;color:white;
- border:0;cursor:pointer;font-weight:bold;
-}
-button:hover{opacity:.9}
-.categories{
- display:flex;gap:8px;flex-wrap:wrap;
- margin-bottom:20px;
-}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .categories button{width:auto;background:#ddd;color:#222}
 .categories button.active{background:#087b55;color:white}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
-}
-.card{
- background:white;border-radius:12px;
- padding:15px;box-shadow:0 2px 7px #0001;
- overflow:hidden;
-}
-.card img{
- width:100%;height:170px;object-fit:cover;
- border-radius:8px;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border-radius:12px;padding:15px;box-shadow:0 2px 7px #0001;overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:8px}
 .card h3{margin:10px 0}
 .price{color:#087b55;font-size:22px;font-weight:bold}
 .info{color:#777;font-size:14px}
-.whatsapp{
- display:block;text-align:center;
- background:#128c48;color:white;
- padding:10px;border-radius:8px;
- text-decoration:none;margin-top:12px;
-}
-.delete{
- background:#c62828;margin-top:8px;
-}
-.add-section{
- background:white;padding:20px;
- border-radius:12px;margin-top:25px;
-}
-.add-section h2{margin-top:0}
-.form-grid{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
+.whatsapp{display:block;text-align:center;background:#128c48;color:white;padding:10px;border-radius:8px;text-decoration:none;margin-top:12px}
+.delete{background:#c62828;margin-top:9px}
+.add-section{background:white;padding:20px;border-radius:12px;margin-top:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .full{grid-column:1/-1}
 label{font-size:14px;color:#444}
 label input,label select,label textarea{margin-top:6px}
 #message{margin-top:10px;color:#087b55}
 footer{text-align:center;padding:25px;color:#777}
-@media(max-width:550px){
- .form-grid{grid-template-columns:1fr}
- .full{grid-column:auto}
- header h1{font-size:26px}
-}
+@media(max-width:550px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}header h1{font-size:26px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -95,7 +45,6 @@ footer{text-align:center;padding:25px;color:#777}
 </header>
 
 <div class="container">
-
 <div class="top">
 <input class="search" id="search" placeholder="🔍 ابحث عن إعلان..." oninput="render()">
 <button onclick="showForm()">＋ أضف إعلانك</button>
@@ -115,7 +64,6 @@ footer{text-align:center;padding:25px;color:#777}
 
 <div class="add-section" id="formSection" style="display:none">
 <h2>➕ إضافة إعلان جديد</h2>
-
 <form id="adForm">
 <div class="form-grid">
 
@@ -168,168 +116,149 @@ footer{text-align:center;padding:25px;color:#777}
 <button type="submit">نشر الإعلان</button>
 <button type="button" onclick="hideForm()" style="background:#777;margin-top:8px">إلغاء</button>
 </div>
-
 </div>
 </form>
 <p id="message"></p>
 </div>
 </div>
 
-<footer>
-دبّرها © 2026 | سوق إلكتروني للجميع
-</footer>
+<footer>دبّرها © 2026 | سوق إلكتروني للجميع</footer>
 
 <script>
-const defaults = [
-{
- id:"sample1",title:"هاتف سامسونج مستعمل",
- price:350,category:"موبايلات",area:"غزة",
- description:"هاتف مستعمل بحالة جيدة",
- phone:"970000000000",image:"",ownerLocal:false
-},
-{
- id:"sample2",title:"لابتوب للبيع",
- price:700,category:"أجهزة",area:"رام الله",
- description:"لابتوب مناسب للدراسة والعمل",
- phone:"970000000000",image:"",ownerLocal:false
-},
-{
- id:"sample3",title:"أثاث منزلي",
- price:250,category:"أخرى",area:"الخليل",
- description:"أثاث مستعمل بحالة جيدة",
- phone:"970000000000",image:"",ownerLocal:false
-}
+const defaults=[
+{id:"sample1",title:"هاتف سامسونج مستعمل",price:350,category:"موبايلات",area:"غزة",description:"هاتف مستعمل بحالة جيدة",phone:"970000000000",image:""},
+{id:"sample2",title:"لابتوب للبيع",price:700,category:"أجهزة",area:"رام الله",description:"لابتوب مناسب للدراسة والعمل",phone:"970000000000",image:""},
+{id:"sample3",title:"أثاث منزلي",price:250,category:"أخرى",area:"الخليل",description:"أثاث مستعمل بحالة جيدة",phone:"970000000000",image:""}
 ];
 
 let ads=[];
 let selectedCategory="الكل";
 
 try{
- ads=JSON.parse(localStorage.getItem("dabberha_ads"))||[];
+ads=JSON.parse(localStorage.getItem("dabberha_ads"))||[];
+if(!Array.isArray(ads))ads=[];
 }catch(e){ads=[]}
 
 function saveAds(){
- localStorage.setItem("dabberha_ads",JSON.stringify(ads));
+localStorage.setItem("dabberha_ads",JSON.stringify(ads));
 }
 
 function setCategory(cat,btn){
- selectedCategory=cat;
- document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- render();
-}
-
-function render(){
- const box=document.getElementById("products");
- const query=document.getElementById("search").value.trim().toLowerCase();
-
- const all=[...ads,...defaults];
-
- const filtered=all.filter(ad=>{
- const matchesCategory=selectedCategory==="الكل"||ad.category===selectedCategory;
- const text=(ad.title+" "+ad.area+" "+ad.description).toLowerCase();
- return matchesCategory&&text.includes(query);
- });
-
- box.innerHTML="";
-
- if(filtered.length===0){
- box.innerHTML="<p>ما في إعلانات مطابقة للبحث حالياً.</p>";
- return;
- }
-
- filtered.forEach(ad=>{
- const card=document.createElement("div");
- card.className="card";
-
- let imageHTML="";
- if(ad.image){
- imageHTML=`<img src="${escapeHTML(ad.image)}" alt="صورة الإعلان" onerror="this.style.display='none'">`;
- }
-
- let deleteHTML="";
- if(ad.ownerLocal){
- deleteHTML=`<button class="delete" onclick="deleteAd('${ad.id}')">🗑️ حذف الإعلان</button>`;
- }
-
- const whatsapp="https://wa.me/"+String(ad.phone).replace(/\D/g,"");
-
- card.innerHTML=`
- ${imageHTML}
- <h3>${escapeHTML(ad.title)}</h3>
- <div class="price">${ad.price} شيكل</div>
- <p>${escapeHTML(ad.description)}</p>
- <p class="info">📍 ${escapeHTML(ad.area)} | ${escapeHTML(ad.category)}</p>
- <a class="whatsapp" href="${whatsapp}" target="_blank" rel="noopener">تواصل عبر واتساب</a>
- ${deleteHTML}
- `;
- box.appendChild(card);
- });
+selectedCategory=cat;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
 }
 
 function escapeHTML(text){
- return String(text).replace(/[&<>"']/g,function(c){
- return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
+return String(text??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
-function showForm(){
- document.getElementById("formSection").style.display="block";
- document.getElementById("formSection").scrollIntoView({behavior:"smooth"});
+function render(){
+const box=document.getElementById("products");
+const query=document.getElementById("search").value.trim().toLowerCase();
+const all=[...ads,...defaults];
+
+const filtered=all.filter(ad=>{
+const matchCategory=selectedCategory==="الكل"||ad.category===selectedCategory;
+const text=(ad.title+" "+ad.area+" "+ad.description).toLowerCase();
+return matchCategory&&text.includes(query);
+});
+
+box.innerHTML="";
+
+if(filtered.length===0){
+box.innerHTML="<p>ما في إعلانات مطابقة للبحث حالياً.</p>";
+return;
 }
 
-function hideForm(){
- document.getElementById("formSection").style.display="none";
+filtered.forEach(ad=>{
+const card=document.createElement("div");
+card.className="card";
+
+let imageHTML="";
+if(ad.image){
+imageHTML=`<img src="${escapeHTML(ad.image)}" alt="صورة الإعلان" onerror="this.style.display='none'">`;
+}
+
+let deleteHTML="";
+
+// كل إعلان محفوظ في ads هو إعلان أضيف من هذا المتصفح
+// أما الإعلانات التجريبية فهي في defaults منفصلة
+if(ads.some(saved=>String(saved.id)===String(ad.id))){
+deleteHTML=`<button class="delete" onclick="deleteAd('${escapeHTML(ad.id)}')">🗑️ حذف الإعلان</button>`;
+}
+
+const whatsapp="https://wa.me/"+String(ad.phone||"").replace(/\D/g,"");
+
+card.innerHTML=`
+${imageHTML}
+<h3>${escapeHTML(ad.title)}</h3>
+<div class="price">${escapeHTML(ad.price)} شيكل</div>
+<p>${escapeHTML(ad.description)}</p>
+<p class="info">📍 ${escapeHTML(ad.area)} | ${escapeHTML(ad.category)}</p>
+<a class="whatsapp" href="${whatsapp}" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+${deleteHTML}
+`;
+box.appendChild(card);
+});
 }
 
 function deleteAd(id){
- if(!confirm("متأكد إنك بدك تحذف هذا الإعلان؟"))return;
- ads=ads.filter(ad=>ad.id!==id);
- saveAds();
- render();
+if(!confirm("متأكد إنك بدك تحذف هذا الإعلان؟"))return;
+
+ads=ads.filter(ad=>String(ad.id)!==String(id));
+saveAds();
+render();
+alert("تم حذف الإعلان بنجاح 🗑️");
+}
+
+function showForm(){
+document.getElementById("formSection").style.display="block";
+document.getElementById("formSection").scrollIntoView({behavior:"smooth"});
+}
+
+function hideForm(){
+document.getElementById("formSection").style.display="none";
 }
 
 document.getElementById("adForm").addEventListener("submit",function(e){
- e.preventDefault();
+e.preventDefault();
 
- let phone=document.getElementById("phone").value.trim();
- phone=phone.replace(/\D/g,"");
+let phone=document.getElementById("phone").value.trim().replace(/\D/g,"");
+phone=phone.replace(/^0+/,"");
 
- // حذف الصفر الموجود في بداية الرقم المحلي
- phone=phone.replace(/^0+/,"");
+if(phone.length<7||phone.length>12){
+alert("تأكد من رقم الهاتف. أدخل الرقم بدون رمز الدولة.");
+return;
+}
 
- if(phone.length<7||phone.length>12){
- alert("تأكد من رقم الهاتف. أدخل الرقم بدون رمز الدولة.");
- return;
- }
+const country=document.getElementById("country").value;
 
- const country=document.getElementById("country").value;
- const fullPhone=country+phone;
+const ad={
+id:Date.now().toString(),
+title:document.getElementById("title").value.trim(),
+price:document.getElementById("price").value,
+category:document.getElementById("category").value,
+area:document.getElementById("area").value.trim(),
+description:document.getElementById("description").value.trim(),
+phone:country+phone,
+image:document.getElementById("image").value.trim()
+};
 
- const ad={
- id:Date.now().toString(),
- title:document.getElementById("title").value.trim(),
- price:document.getElementById("price").value,
- category:document.getElementById("category").value,
- area:document.getElementById("area").value.trim(),
- description:document.getElementById("description").value.trim(),
- phone:fullPhone,
- image:document.getElementById("image").value.trim(),
- ownerLocal:true
- };
+ads.unshift(ad);
+saveAds();
+render();
+this.reset();
 
- ads.unshift(ad);
- saveAds();
- render();
-
- document.getElementById("adForm").reset();
- document.getElementById("message").textContent="🎉 تم نشر إعلانك!";
- hideForm();
- window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("message").textContent="🎉 تم نشر إعلانك!";
+hideForm();
+window.scrollTo({top:0,behavior:"smooth"});
 });
 
 render();
 </script>
-
 </body>
 </html>
