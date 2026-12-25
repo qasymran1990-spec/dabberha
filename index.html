@@ -26,7 +26,7 @@ button{background:#087b55;color:white;border:0;cursor:pointer;font-weight:bold}
 .price{color:#087b55;font-size:22px;font-weight:bold}
 .info{color:#777;font-size:14px}
 .whatsapp{display:block;text-align:center;background:#128c48;color:white;padding:10px;border-radius:8px;text-decoration:none;margin-top:12px}
-.delete{background:#c62828;margin-top:9px}
+.delete{background:#c62828;margin-top:10px}
 .add-section{background:white;padding:20px;border-radius:12px;margin-top:25px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .full{grid-column:1/-1}
@@ -45,18 +45,19 @@ footer{text-align:center;padding:25px;color:#777}
 </header>
 
 <div class="container">
+
 <div class="top">
-<input class="search" id="search" placeholder="🔍 ابحث عن إعلان..." oninput="render()">
-<button onclick="showForm()">＋ أضف إعلانك</button>
+<input class="search" id="search" placeholder="🔍 ابحث عن إعلان...">
+<button id="showFormBtn">＋ أضف إعلانك</button>
 </div>
 
 <div class="categories">
-<button class="active" onclick="setCategory('الكل',this)">الكل</button>
-<button onclick="setCategory('موبايلات',this)">موبايلات</button>
-<button onclick="setCategory('أجهزة',this)">أجهزة</button>
-<button onclick="setCategory('سيارات',this)">سيارات</button>
-<button onclick="setCategory('عقارات',this)">عقارات</button>
-<button onclick="setCategory('أخرى',this)">أخرى</button>
+<button class="active" data-category="الكل">الكل</button>
+<button data-category="موبايلات">موبايلات</button>
+<button data-category="أجهزة">أجهزة</button>
+<button data-category="سيارات">سيارات</button>
+<button data-category="عقارات">عقارات</button>
+<button data-category="أخرى">أخرى</button>
 </div>
 
 <h2>📢 الإعلانات</h2>
@@ -64,6 +65,7 @@ footer{text-align:center;padding:25px;color:#777}
 
 <div class="add-section" id="formSection" style="display:none">
 <h2>➕ إضافة إعلان جديد</h2>
+
 <form id="adForm">
 <div class="form-grid">
 
@@ -114,8 +116,9 @@ footer{text-align:center;padding:25px;color:#777}
 
 <div class="full">
 <button type="submit">نشر الإعلان</button>
-<button type="button" onclick="hideForm()" style="background:#777;margin-top:8px">إلغاء</button>
+<button type="button" id="cancelBtn" style="background:#777;margin-top:8px">إلغاء</button>
 </div>
+
 </div>
 </form>
 <p id="message"></p>
@@ -139,15 +142,18 @@ ads=JSON.parse(localStorage.getItem("dabberha_ads"))||[];
 if(!Array.isArray(ads))ads=[];
 }catch(e){ads=[]}
 
+// ترميم الإعلانات القديمة التي لم يكن لها معرّف
+ads=ads.map((ad,index)=>{
+if(!ad.id){
+ad.id="old_"+Date.now()+"_"+index;
+}
+return ad;
+});
+
+saveAds();
+
 function saveAds(){
 localStorage.setItem("dabberha_ads",JSON.stringify(ads));
-}
-
-function setCategory(cat,btn){
-selectedCategory=cat;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-render();
 }
 
 function escapeHTML(text){
@@ -162,9 +168,9 @@ const query=document.getElementById("search").value.trim().toLowerCase();
 const all=[...ads,...defaults];
 
 const filtered=all.filter(ad=>{
-const matchCategory=selectedCategory==="الكل"||ad.category===selectedCategory;
+const categoryMatch=selectedCategory==="الكل"||ad.category===selectedCategory;
 const text=(ad.title+" "+ad.area+" "+ad.description).toLowerCase();
-return matchCategory&&text.includes(query);
+return categoryMatch&&text.includes(query);
 });
 
 box.innerHTML="";
@@ -178,41 +184,69 @@ filtered.forEach(ad=>{
 const card=document.createElement("div");
 card.className="card";
 
-let imageHTML="";
 if(ad.image){
-imageHTML=`<img src="${escapeHTML(ad.image)}" alt="صورة الإعلان" onerror="this.style.display='none'">`;
+const img=document.createElement("img");
+img.src=ad.image;
+img.alt="صورة الإعلان";
+img.onerror=function(){this.style.display="none"};
+card.appendChild(img);
 }
 
-let deleteHTML="";
+const title=document.createElement("h3");
+title.textContent=ad.title;
+card.appendChild(title);
 
-// كل إعلان محفوظ في ads هو إعلان أضيف من هذا المتصفح
-// أما الإعلانات التجريبية فهي في defaults منفصلة
-if(ads.some(saved=>String(saved.id)===String(ad.id))){
-deleteHTML=`<button class="delete" onclick="deleteAd('${escapeHTML(ad.id)}')">🗑️ حذف الإعلان</button>`;
-}
+const price=document.createElement("div");
+price.className="price";
+price.textContent=ad.price+" شيكل";
+card.appendChild(price);
 
-const whatsapp="https://wa.me/"+String(ad.phone||"").replace(/\D/g,"");
+const desc=document.createElement("p");
+desc.textContent=ad.description;
+card.appendChild(desc);
 
-card.innerHTML=`
-${imageHTML}
-<h3>${escapeHTML(ad.title)}</h3>
-<div class="price">${escapeHTML(ad.price)} شيكل</div>
-<p>${escapeHTML(ad.description)}</p>
-<p class="info">📍 ${escapeHTML(ad.area)} | ${escapeHTML(ad.category)}</p>
-<a class="whatsapp" href="${whatsapp}" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-${deleteHTML}
-`;
-box.appendChild(card);
-});
-}
+const info=document.createElement("p");
+info.className="info";
+info.textContent="📍 "+ad.area+" | "+ad.category;
+card.appendChild(info);
 
-function deleteAd(id){
+const wa=document.createElement("a");
+wa.className="whatsapp";
+wa.textContent="تواصل عبر واتساب";
+wa.href="https://wa.me/"+String(ad.phone||"").replace(/\D/g,"");
+wa.target="_blank";
+wa.rel="noopener";
+card.appendChild(wa);
+
+// إظهار الحذف فقط للإعلانات المحفوظة في ads
+const isUserAd=ads.some(saved=>String(saved.id)===String(ad.id));
+
+if(isUserAd){
+const del=document.createElement("button");
+del.className="delete";
+del.textContent="🗑️ حذف الإعلان";
+
+del.addEventListener("click",function(){
 if(!confirm("متأكد إنك بدك تحذف هذا الإعلان؟"))return;
 
-ads=ads.filter(ad=>String(ad.id)!==String(id));
+const before=ads.length;
+ads=ads.filter(saved=>String(saved.id)!==String(ad.id));
+
+if(ads.length===before){
+alert("ما قدرنا نلاقي الإعلان للتأكد من حذفه.");
+return;
+}
+
 saveAds();
 render();
 alert("تم حذف الإعلان بنجاح 🗑️");
+});
+
+card.appendChild(del);
+}
+
+box.appendChild(card);
+});
 }
 
 function showForm(){
@@ -223,6 +257,19 @@ document.getElementById("formSection").scrollIntoView({behavior:"smooth"});
 function hideForm(){
 document.getElementById("formSection").style.display="none";
 }
+
+document.getElementById("showFormBtn").addEventListener("click",showForm);
+document.getElementById("cancelBtn").addEventListener("click",hideForm);
+document.getElementById("search").addEventListener("input",render);
+
+document.querySelectorAll(".categories button").forEach(btn=>{
+btn.addEventListener("click",function(){
+selectedCategory=this.dataset.category;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+this.classList.add("active");
+render();
+});
+});
 
 document.getElementById("adForm").addEventListener("submit",function(e){
 e.preventDefault();
@@ -235,16 +282,14 @@ alert("تأكد من رقم الهاتف. أدخل الرقم بدون رمز ا
 return;
 }
 
-const country=document.getElementById("country").value;
-
 const ad={
-id:Date.now().toString(),
+id:"ad_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
 title:document.getElementById("title").value.trim(),
 price:document.getElementById("price").value,
 category:document.getElementById("category").value,
 area:document.getElementById("area").value.trim(),
 description:document.getElementById("description").value.trim(),
-phone:country+phone,
+phone:document.getElementById("country").value+phone,
 image:document.getElementById("image").value.trim()
 };
 
@@ -260,5 +305,6 @@ window.scrollTo({top:0,behavior:"smooth"});
 
 render();
 </script>
+
 </body>
 </html>
